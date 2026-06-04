@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Software System Designer</title>
+</head>
+<body>
+<div id="app">
+  <div id="sidebar"></div>
+  <div id="canvasContainer">
+    <div id="toolbar">
+      <button id="zoomOutBtn" title="Zoom Out">−</button>
+      <span id="zoomLevel">100%</span>
+      <button id="zoomInBtn" title="Zoom In">+</button>
+      <button id="zoomResetBtn" title="Reset Zoom">⟲</button>
+    </div>
+    <div id="toolbarRight">
+      <button id="exportBtn" title="Export SVG">⬇ Export</button>
+      <button id="clearBtn" title="Clear All">🗑 Clear</button>
+    </div>
+    <svg id="canvasSvg" xmlns="http://www.w3.org/2000/svg">
+      <defs>
+        <marker id="arrowhead" markerWidth="10" markerHeight="7" refX="9" refY="3.5" orient="auto" fill="#ff9900">
+          <polygon points="0 0, 10 3.5, 0 7" />
+        </marker>
+        <marker id="arrowhead-selected" markerWidth="10" markerHeight="7" refX="9" refY="3.5" orient="auto" fill="#fff">
+          <polygon points="0 0, 10 3.5, 0 7" />
+        </marker>
+        <marker id="arrowhead-reverse" markerWidth="10" markerHeight="7" refX="1" refY="3.5" orient="auto" fill="#ff9900">
+          <polygon points="10 0, 0 3.5, 10 7" />
+        </marker>
+        <marker id="arrowhead-reverse-selected" markerWidth="10" markerHeight="7" refX="1" refY="3.5" orient="auto" fill="#fff">
+          <polygon points="10 0, 0 3.5, 10 7" />
+        </marker>
+      </defs>
+      <g id="connectionsLayer"></g>
+      <g id="componentsLayer"></g>
+    </svg>
+    <div id="contextMenu"></div>
+    <div id="toast"></div>
+    <div id="samplePicker">
+      <div id="samplePickerTitle">Start with a template</div>
+      <div id="samplePickerGrid"></div>
+    </div>
+  </div>
+  <div id="propsPanel"></div>
+</div>
+<script type="module" src="/src/main.ts"></script>
+</body>
+</html>
